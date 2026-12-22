@@ -1,0 +1,33 @@
+   <%- include('partials/header') %>
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-8 mt-5">
+                <% if(message){ %>
+                    <div class="alert alert-primary" role="alert">
+                        <%= message %>
+                    </div>
+                <% } %>
+                <form action="/auth/login-user" method="post">
+                    <div class="form-group">
+                        <label for="exampleInputEmail1">Email address</label>
+                        <input type="email" name="email" class="form-control" placeholder="Enter email">
+
+                    </div>
+                    <div class="form-group">
+                        <label for="exampleInputPassword1">Password</label>
+                        <input type="password" name="password" class="form-control" placeholder="Password">
+                    </div>
+                    <!-- <div class="form-group form-check">
+                        <input type="checkbox" name chackboclass="form-check-input" id="exampleCheck1">
+                        <label class="form-check-label" for="exampleCheck1">Check me out</label>
+                    </div> -->
+                    <button type="submit" class="btn btn-primary">Login</button>
+                </form>
+
+                <a href="/auth/signup">Not Registered | Click Here to register</a>
+            </div>
+        </div>
+    </div>
+       
+
+     <%- include('partials/footer') %>

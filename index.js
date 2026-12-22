@@ -1,0 +1,55 @@
+//const express = require("express")
+import express from "express"
+import session from "express-session";
+import MongoStore from "connect-mongo";
+import mongoose from "mongoose";
+import ContactRoutes from "./routes/contact.route.js"
+import ApiRoutes from "./routes/contactApi.route.js"
+import AuthRoutes from "./routes/auth.route.js"
+import { userName } from './app.js'
+
+
+// database connection
+import { connectDB } from "./config/database.js"
+connectDB()
+
+
+const app = express()
+
+const PORT = process.env.PORT
+
+// Session configuration
+app.use(session({
+    secret: process.env.SESSION_SECRET,
+    resave: false,
+    saveUninitialized: false,
+
+    store: MongoStore.create({
+        mongoUrl: process.env.MONGO_URL
+    }),
+
+    cookie: {
+        maxAge: 1000 * 60 * 60 * 24
+    }
+}));
+
+// Make userInfo available in all EJS templates
+app.use((req, res, next) => {
+    res.locals.userInfo = null;
+    next();
+});
+
+
+//middleware
+app.use(express.json());
+app.set('view engine', 'ejs')
+app.use(express.urlencoded({extended:true}))
+app.use(express.static('public'))
+app.use('/user-files', express.static('user-files'));
+app.use('/dashboard', ContactRoutes)
+app.use('/api/', ApiRoutes)
+app.use('/auth/', AuthRoutes)
+
+app.listen(PORT, ()=> {
+    console.log(`server start on ${PORT}`)
+})
