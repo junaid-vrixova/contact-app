@@ -113,7 +113,7 @@ export const storeContact = async (req, res) => {
             ...req.body,
             profile_image: req.file ? req.file.filename : null
         });
-        req.session.developerName = "Code with Junaid"
+     //   req.session.developerName = "Code with Junaid"
         return res.redirect('/dashboard');
     } catch (error) {
         console.log(error);

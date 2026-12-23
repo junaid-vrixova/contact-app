@@ -6,7 +6,9 @@ import mongoose from "mongoose";
 import ContactRoutes from "./routes/contact.route.js"
 import ApiRoutes from "./routes/contactApi.route.js"
 import AuthRoutes from "./routes/auth.route.js"
+import postgresRoute from "./routes/userApi.route.js"
 import { userName } from './app.js'
+import flash from 'connect-flash';
 
 
 // database connection
@@ -40,15 +42,33 @@ app.use((req, res, next) => {
 });
 
 
+
+
 //middleware
 app.use(express.json());
-app.set('view engine', 'ejs')
 app.use(express.urlencoded({extended:true}))
+
+// Flash middleware
+app.use(flash());
+
+// Make flash messages available in all EJS views
+app.use((req, res, next) => {
+    res.locals.success = req.flash('success');
+    res.locals.error = req.flash('error');
+    res.locals.info = req.flash('info');
+    res.locals.warning = req.flash('warning');
+
+    next();
+});
+
+
+app.set('view engine', 'ejs')
 app.use(express.static('public'))
 app.use('/user-files', express.static('user-files'));
 app.use('/dashboard', ContactRoutes)
 app.use('/api/', ApiRoutes)
 app.use('/auth/', AuthRoutes)
+app.use('/postgres', postgresRoute)
 
 app.listen(PORT, ()=> {
     console.log(`server start on ${PORT}`)
