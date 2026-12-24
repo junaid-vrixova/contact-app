@@ -5,6 +5,7 @@
       <div class="container">
         <div class="row">
           <div class="col-md-12">
+
               <%- include('../partials/messages') %>
             <div class="card">
                 <div class="card-header card-title">
@@ -12,7 +13,7 @@
                     <h2 class="mb-0">All User</h2>
                    
                     <div class="ml-auto">
-                      <a href="/postgres/get-user" class="btn btn-info"></i>Get Users from Posgres with API</a>
+                      <a href="/postgres/get-user" class="btn btn-info"></i>Get Users from Postgres with API</a>
                     </div>
                     <div class="ml-auto">
                       <a href="/postgres/add-user" class="btn btn-success"><i class="fa fa-plus-circle"></i> Add New User</a>
@@ -42,9 +43,9 @@
                       <td><%= val.phoneNumber %></td>
                       <td><%= val.message %></td>
                       <td width="150">
-                        <a href="/dashboard/show-contact/<%= val._id %>" class="btn btn-sm btn-circle btn-outline-info" title="Show"><i class="fa fa-eye"></i></a>
-                        <a href="/dashboard/edit-contact/<%= val._id %>" class="btn btn-sm btn-circle btn-outline-secondary" title="Edit"><i class="fa fa-edit"></i></a>
-                        <a href="/dashboard/delete-contact/<%= val._id %>" class="btn btn-sm btn-circle btn-outline-danger" title="Delete" onclick="return confirm('Are you sure?')"><i class="fa fa-times"></i></a>
+                        <a href="/postgres/show-user/<%= val.id %>" class="btn btn-sm btn-circle btn-outline-info" title="Show"><i class="fa fa-eye"></i></a>
+                        <a href="/postgres/edit-user/<%= val.id %>" class="btn btn-sm btn-circle btn-outline-secondary" title="Edit"><i class="fa fa-edit"></i></a>
+                        <a href="/postgres/delete-user/<%= val.id %>" class="btn btn-sm btn-circle btn-outline-danger" title="Delete" onclick="return confirm('Are you sure?')"><i class="fa fa-times"></i></a>
                       </td>
                     </tr>
                     <% }) %>

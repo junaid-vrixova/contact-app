@@ -1,7 +1,7 @@
 
 <% if (success && success.length > 0) { %>
     <% success.forEach(msg => { %>
-        <div class="alert alert-success alert-dismissible fade show">
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
             <%= msg %>
             <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
         </div>
@@ -10,7 +10,7 @@
 
 <% if (error && error.length > 0) { %>
     <% error.forEach(msg => { %>
-        <div class="alert alert-danger alert-dismissible fade show">
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
             <%= msg %>
             <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
         </div>
@@ -19,7 +19,7 @@
 
 <% if (warning && warning.length > 0) { %>
     <% warning.forEach(msg => { %>
-        <div class="alert alert-warning alert-dismissible fade show">
+        <div class="alert alert-warning alert-dismissible fade show" role="alert">
             <%= msg %>
         </div>
     <% }) %>
@@ -27,7 +27,7 @@
 
 <% if (info && info.length > 0) { %>
     <% info.forEach(msg => { %>
-        <div class="alert alert-info alert-dismissible fade show">
+        <div class="alert alert-info alert-dismissible fade show" role="alert">
             <%= msg %>
         </div>
     <% }) %>
