@@ -36,14 +36,14 @@
                      <% let sr_no = 1 %> 
                     <% data.forEach((val, index) => { %>
                     <tr>
-                      <td><%= sr_no++ %></td>
+                      <td><%= index + 1 %></td>
                       <!-- <td><img src="/user-files/<%= val.profile_image %>" width="80"  ></td> -->
                       <td><%= val.userName %></td>
                       <td><%= val.userEmail %></td>
                       <td><%= val.phoneNumber %></td>
                       <td><%= val.message %></td>
                       <td width="150">
-                        <a href="/postgres/show-user/<%= val.id %>" class="btn btn-sm btn-circle btn-outline-info" title="Show"><i class="fa fa-eye"></i></a>
+                        <a href="/postgres/get-user/<%= val.id %>" class="btn btn-sm btn-circle btn-outline-info" title="Show"><i class="fa fa-eye"></i></a>
                         <a href="/postgres/edit-user/<%= val.id %>" class="btn btn-sm btn-circle btn-outline-secondary" title="Edit"><i class="fa fa-edit"></i></a>
                         <a href="/postgres/delete-user/<%= val.id %>" class="btn btn-sm btn-circle btn-outline-danger" title="Delete" onclick="return confirm('Are you sure?')"><i class="fa fa-times"></i></a>
                       </td>

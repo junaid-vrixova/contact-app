@@ -22,32 +22,32 @@
                  
                     <% } %>
 
-                    <form action="/postgres/store-user" method="post">
+                    <form action="/postgres/update-user/<%= result.id %>" method="post">
                       <div class="form-group row">
                         <label for="first_name" class="col-md-3 col-form-label">User Name</label>
                         <div class="col-md-9">
-                          <input type="text" name="userName" value="" class="form-control">
+                          <input type="text" name="userName" value="<%= result.userName %>" class="form-control">
                         </div>
                       </div>
 
                       <div class="form-group row">
                         <label for="email" class="col-md-3 col-form-label">Email</label>
                         <div class="col-md-9">
-                          <input type="text" name="userEmail" value="" class="form-control">
+                          <input type="text" name="userEmail" value="<%= result.userEmail %>" class="form-control">
                         </div>
                       </div>
 
                       <div class="form-group row">
                         <label for="phone" class="col-md-3 col-form-label">Phone</label>
                         <div class="col-md-9">
-                          <input type="text" name="phoneNumber" value="" class="form-control">
+                          <input type="text" name="phoneNumber" value="<%= result.phoneNumber %>" class="form-control">
                         </div>
                       </div>
 
                       <div class="form-group row">
                         <label for="name" class="col-md-3 col-form-label">Message</label>
                         <div class="col-md-9">
-                          <textarea name="message" rows="3" value="" class="form-control"></textarea>
+                          <textarea name="message" rows="3" class="form-control"><%= result.message %></textarea>
                         </div>
                       </div>
                       <!-- <div class="form-group row">
@@ -60,7 +60,7 @@
                       <div class="form-group row mb-0">
                         <div class="col-md-9 offset-md-3">
                             <button type="submit" class="btn btn-primary">Save</button>
-                            <a href="/postgres/" class="btn btn-outline-secondary">Cancel</a>
+                            <a href="/postgres/get-user" class="btn btn-outline-secondary">Cancel</a>
                         </div>
                       </div>
                          </form>

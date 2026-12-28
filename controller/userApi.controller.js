@@ -26,6 +26,27 @@ export const getUserFromPostgres = async (req, res) => {
  
 }
 
+export const showSingleUser = async (req, res) => {
+        const sid = req.params.sid
+        try {
+            const url = `http://localhost:8000/api/web/view-user/${sid}`
+            const resp = await fetch(url, {
+                method: "GET",
+                headers: {
+                    'Content-Type': 'application/json'
+                }
+            })
+            const result = await resp.json()
+            res.render('postgresUser/show-user', {data: result.data[0]})
+
+        } catch (error) {
+            res.status(500).json({
+                success: false,
+                message: error.message
+            })
+        }
+}
+
 export const addUserToPostgres = (req, res) => {
     //res.send("hello user")
 
@@ -57,8 +78,9 @@ export const storeUserToPostgres = async (req, res) => {
             });
         }
         req.flash('success', 'User created successfully!');
+  
         res.redirect("/postgres/get-user");
-       
+        
     } catch (error) {
         res.status(500).json({
             success: false,
@@ -68,7 +90,7 @@ export const storeUserToPostgres = async (req, res) => {
 }
 export const editUserToPostgres = async (req, res) => {
     const eid = req.params.eid
-    const url = `http://localhost:8000/api/web/view-user?id=${eid}`
+    const url = `http://localhost:8000/api/web/view-user/${eid}`
         const resp = await fetch(url, {
             method: "GET",
             headers: {
@@ -81,14 +103,60 @@ export const editUserToPostgres = async (req, res) => {
         }
 
         const result = await resp.json();
-   res.send(result)
+   //res.send(result)
       // const { userName, userEmail, phoneNumber, message } = req.body
-      // res.render('postgresUser/editUser', { errors: 0, oldData: 0})
+       res.render('postgresUser/editUser', { errors: 0, oldData: 0, result: result.data[0] })
+}
+
+export const updateUserToPostgres = async (req, res) => {
+    //console.log(req.params)
+    let uid = req.params.uid 
+     try {
+            const { userName, userEmail, phoneNumber, message } = req.body
+            const url = `http://localhost:8000/api/web/update-user/${uid}`
+
+            const resp = await fetch(url, {
+                    method: "PUT",
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ userName, userEmail, phoneNumber, message })
+            })
+
+            if(!resp){
+                throw new Error(`HTTP error! Status: ${resp.status}`);
+            }
+
+            const result = await resp.json()
+            res.redirect('/postgres/get-user')
+     } catch (error) {
+        return res.status(500).json({
+            success: false,
+            message: error.message
+        });
+     }
 }
 
 export const deleteUserToPostgres = async (req, res) => {
     const did = req.params.did
-    res.send(did)
+   // http://localhost:8000/api/web/delete-user/2
+
+    const url = `http://localhost:8000/api/web/delete-user/${did}`;
+
+    try {
+        const response = await fetch(url, {
+            method: "DELETE"
+        });
+
+        const result = await response.json();
+
+      res.redirect('/postgres/get-user')
+
+    } catch (error) {
+        console.log(error.message);
+    }
+
+   // res.send(did)
 }
 
 export const testFlash = (req, res) => {
